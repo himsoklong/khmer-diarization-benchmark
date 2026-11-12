@@ -1,0 +1,32 @@
+# Fine-tuning recipe used in the paper ("pyannote community-1, fine-tuned segmentation"):
+# community-1 segmentation model fine-tuned on the train split, checkpoint chosen by dev DER.
+run_name: community1_finetuned
+use_synthetic: false
+
+# chunk_duration is intentionally NOT set here: scripts/train/finetune_segmentation.py
+# defaults it to the base checkpoint's (pyannote/speaker-diarization-community-1,
+# segmentation subfolder) own pretraining duration, which is the safe choice --
+# don't override unless you have a specific reason to.
+max_speakers_per_chunk: 3   # must match the pretrained community-1 segmentation model (7 powerset classes)
+batch_size: 128  # bumped from 64 -- GPU RAM had lots of headroom left (was
+                 # only ~2.4/40GB used at batch_size 32), so this pushes
+                 # further for faster wall-clock training time.
+num_workers: 8    # parallel CPU processes decoding/chunking audio while the
+                  # GPU trains on the previous batch. High-RAM + A100 Colab
+                  # runtime reports 12 vCPUs (`!nproc`) -- 8 leaves headroom
+                  # for the main process, CUDA driver thread, and DataLoader
+                  # collation so workers aren't fighting each other for
+                  # cores. Bump toward 10-11 later only if `nvidia-smi`
+                  # still shows the GPU sitting idle between steps; drop it
+                  # if Colab's CPU/RAM looks maxed out instead.
+pin_memory: true
+precision: 16-mixed  # uses A100 tensor cores; NOT bf16-mixed -- pyannote's
+                     # validation-step speaker-permutation matching calls
+                     # scipy on a .cpu().numpy() of the cost tensor, and
+                     # NumPy has no bfloat16 dtype, so bf16-mixed crashes at
+                     # the first validation sanity check. fp16 works fine.
+                     # Auto-falls back to fp32 on CPU-only runs.
+max_epochs: 50
+accelerator: auto
+devices: 1
+learning_rate: 1.0e-4

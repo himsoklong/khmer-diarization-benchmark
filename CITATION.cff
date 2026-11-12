@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or code, please cite the paper below."
+title: "Khmer Podcast Diarization Benchmark"
+type: dataset
+authors:
+  - family-names: Him
+    given-names: Soklong
+    affiliation: "Institute of Digital Research and Innovation, CADT"
+  - family-names: Veng
+    given-names: Ponleur
+    affiliation: "Institute of Digital Research and Innovation, CADT"
+  - family-names: Leang
+    given-names: Sotheara
+    affiliation: "Institute of Digital Research and Innovation, CADT"
+repository-code: "https://github.com/himsoklong/khmer-diarization-benchmark"
+license: MIT
+version: 1.0.0
+date-released: 2026-11-12
+preferred-citation:
+  type: conference-paper
+  title: "Feasibility of Khmer Speaker Diarization: A Podcast Benchmark and Baseline Evaluation"
+  authors:
+    - family-names: Him
+      given-names: Soklong
+    - family-names: Veng
+      given-names: Ponleur
+    - family-names: Leang
+      given-names: Sotheara
+  collection-title: "Proceedings of the ASEAN Conference on Emerging Technologies (ACET)"
+  year: 2026
+  location:
+    name: "Phnom Penh, Cambodia"

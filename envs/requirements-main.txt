@@ -1,0 +1,16 @@
+# pyannote community-1 (zero-shot + fine-tuning), Precision-2 scoring, aggregation.
+# Versions the paper's results were produced with. On Colab, keep Colab's own CUDA-matched
+# torch/torchaudio if they differ, and pin only the pyannote.* / lightning packages.
+pyannote.audio==4.0.7
+pyannote.database==6.1.1
+pyannote.metrics==4.1
+pyannote.core==6.0.1
+pytorch-lightning==2.6.5
+torch==2.13.0
+torchaudio==2.11.0
+huggingface_hub
+numpy
+soundfile
+pandas
+pyyaml
+requests

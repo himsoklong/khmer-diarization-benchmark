@@ -1,0 +1,8 @@
+# pyannote/speaker-diarization-3.1 needs its own environment (conflicts with pyannote.audio 4.x).
+pyannote.audio~=3.1.1
+pyannote.database
+pyannote.metrics
+pyannote.core
+huggingface_hub
+soundfile
+pyyaml

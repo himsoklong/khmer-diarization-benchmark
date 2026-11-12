@@ -1,0 +1,31 @@
+# pyannote.database protocol for the Khmer Podcast Diarization Benchmark.
+# Paths are relative to this file.
+#
+# Annotations (RTTM/UEM/lists) for all three splits ship in ../data/.
+# Audio is NOT in this repository:
+#   - test audio:      run `python scripts/download_test_set.py` (gated Hugging Face
+#                      dataset; request access first) -> ../data/audio/
+#   - train/dev audio: available for research on request (see README) -> ../data/audio/
+#
+# Zero-shot evaluation only needs the test split.
+
+Databases:
+  KhmerPodcast: ../data/audio/{uri}.wav
+
+Protocols:
+  KhmerPodcast:
+    SpeakerDiarization:
+      Benchmark:
+        scope: file
+        train:
+          uri:        ../data/lists/train.lst
+          annotation: ../data/rttm/{uri}.rttm
+          annotated:  ../data/uem/{uri}.uem
+        development:
+          uri:        ../data/lists/dev.lst
+          annotation: ../data/rttm/{uri}.rttm
+          annotated:  ../data/uem/{uri}.uem
+        test:
+          uri:        ../data/lists/test.lst
+          annotation: ../data/rttm/{uri}.rttm
+          annotated:  ../data/uem/{uri}.uem

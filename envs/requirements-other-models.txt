@@ -1,0 +1,13 @@
+# SpeechBrain, Wav2Vec2/XLSR-53 and WeSpeaker baselines (one environment is fine for all three).
+# WeSpeaker has no PyPI package -- see envs/README.md.
+torch
+torchaudio
+speechbrain
+transformers
+silero-vad
+onnxruntime
+pyannote.database
+pyannote.metrics
+pyannote.core
+pyyaml
+soundfile
